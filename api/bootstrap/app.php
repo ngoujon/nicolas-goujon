@@ -1,15 +1,22 @@
 <?php
 
+use App\Http\Controllers\HealthController;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         // API uniquement (formulaire de contact) ; /up sert au healthcheck Docker.
         api: __DIR__.'/../routes/api.php',
         health: '/up',
+        // Sonde de santé publique (/health, via le nginx du conteneur web) :
+        // hors du groupe « api », sans throttle ni session.
+        then: function (): void {
+            Route::get('/health', HealthController::class);
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // L'API tourne derrière deux proxies nginx (celui de l'hôte, puis celui
