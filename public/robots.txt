@@ -30,4 +30,4 @@ Disallow: /api/
 # Disallow: /
 
 # Sitemap
-Sitemap: https://nicolas-goujon.com/sitemap.xml
+Sitemap: https://nicolas-goujon.fr/sitemap.xml

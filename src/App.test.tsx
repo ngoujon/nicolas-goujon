@@ -96,9 +96,9 @@ test('le formulaire de contact signale une erreur serveur', async () => {
 test('les routes de section se canonicalisent vers l’accueil', () => {
   document.head.innerHTML = '<link rel="canonical" href="" /><meta name="robots" content="" />';
   applySeo('/stack');
-  expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://nicolas-goujon.com/');
+  expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://nicolas-goujon.fr/');
   applySeo('/mentions-legales');
-  expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://nicolas-goujon.com/mentions-legales');
+  expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', 'https://nicolas-goujon.fr/mentions-legales');
   applySeo('/inconnue');
   expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
 });

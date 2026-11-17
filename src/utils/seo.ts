@@ -3,7 +3,7 @@
 // puis figé dans le HTML au build par le pré-rendu (tools/prerender.js).
 import { FORMATIONS, NAV_ITEMS, OWNER } from '../data/content';
 
-const SITE_URL = 'https://nicolas-goujon.com';
+const SITE_URL = 'https://nicolas-goujon.fr';
 
 // /projets, /stack, /formation, /bio et /contact ne sont pas des pages distinctes : ce sont
 // des ancres de la page d'accueil (App.tsx les fait toutes pointer vers <Home />). Leur HTML

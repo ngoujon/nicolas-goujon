@@ -42,4 +42,4 @@ Disallow: /private/
 Full-text: allow
 
 # Sitemap location
-Sitemap: https://nicolas-goujon.com/sitemap.xml
+Sitemap: https://nicolas-goujon.fr/sitemap.xml
