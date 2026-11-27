@@ -26,6 +26,13 @@ export const NAV_ITEMS = [
   { id: 'contact', path: 'contact', label: 'Contact' },
 ];
 
+/** CV téléchargeable (fichier servi depuis public/cv/). */
+export const CV = {
+  href: '/cv/CV_Nicolas_Goujon.pdf',
+  fileName: 'CV_Nicolas_Goujon_Developpeur_IA_Product_Builder.pdf',
+  label: 'Télécharger mon CV',
+};
+
 export const SOCIAL_LINKS = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/ngoujon/' },
   { id: 'github', label: 'GitHub', href: 'https://github.com/ngoujon' },

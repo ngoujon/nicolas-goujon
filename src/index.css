@@ -122,6 +122,28 @@ input {
   background-color: transparent;
 }
 
+/* --- Taille de secours des icônes MUI ---
+   Le HTML pré-rendu (tools/prerender.js) ne contient pas les styles emotion :
+   sans cette règle, les icônes SVG (LinkedIn, GitHub…) s'affichent en très grand
+   tant que le JavaScript n'est pas chargé. Les styles emotion, injectés ensuite,
+   reprennent la main (même spécificité, déclarés après). */
+.MuiSvgIcon-root {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  fill: currentColor;
+}
+
+.MuiSvgIcon-fontSizeSmall {
+  font-size: 1.25rem;
+}
+
+.MuiSvgIcon-fontSizeLarge {
+  font-size: 2.1875rem;
+}
+
 /* --- Flèche animée « défiler vers le bas » de la bannière d'accueil (sections/Hero.tsx) --- */
 .scroll-arrow {
   position: absolute;

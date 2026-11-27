@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import { OWNER } from '../data/content';
+import DownloadIcon from '@mui/icons-material/Download';
+import { CV, OWNER } from '../data/content';
 
 const TEXT_SHADOW = '0 2px 8px rgba(0,0,0,0.45)';
 
@@ -96,6 +97,31 @@ const Hero = () => {
       <HeroContent>
         <HeroName component="h1">{OWNER.name}</HeroName>
         <HeroTitle>{OWNER.title}</HeroTitle>
+        <Button
+          variant="outlined"
+          size="large"
+          href={CV.href}
+          download={CV.fileName}
+          startIcon={<DownloadIcon />}
+          sx={{
+            color: 'white',
+            borderColor: 'rgba(255, 255, 255, 0.85)',
+            borderWidth: 2,
+            borderRadius: '999px',
+            px: 4,
+            textTransform: 'none',
+            fontWeight: 600,
+            backgroundColor: 'rgba(23, 40, 69, 0.35)',
+            backdropFilter: 'blur(4px)',
+            '&:hover': {
+              borderWidth: 2,
+              borderColor: 'white',
+              backgroundColor: 'rgba(255, 255, 255, 0.15)',
+            },
+          }}
+        >
+          {CV.label}
+        </Button>
       </HeroContent>
       {showScrollArrow && (
         <Box className="scroll-arrow" aria-hidden="true">
