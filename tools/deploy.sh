@@ -22,11 +22,11 @@ log_error() { echo -e "${RED}[ERROR]${NC} $1"; }
 # Détection de l'environnement (staging si DEPLOY_ENV=staging dans le .env
 # du répertoire courant). Le staging tourne dans un répertoire dédié, distinct
 # de la production (voir .env.staging.example et docker-compose.staging.yml).
-if [ -f .env ]; then
-    set -a
-    # shellcheck disable=SC1091
-    source .env
-    set +a
+# On lit uniquement DEPLOY_ENV, sans `source .env` : les secrets (mots de passe
+# contenant &, ;, espaces…) seraient sinon interprétés comme du shell et
+# feraient échouer le déploiement. Docker Compose lit le .env lui-même.
+if [ -z "${DEPLOY_ENV:-}" ] && [ -f .env ]; then
+    DEPLOY_ENV="$(grep -E '^DEPLOY_ENV=' .env | tail -n 1 | cut -d= -f2- | tr -d "\"' \r")"
 fi
 
 COMPOSE_ARGS=(-f docker-compose.yml)

@@ -123,7 +123,8 @@ git fetch origin "\$GIT_BRANCH"
 log "Synchronisation sur origin/\$GIT_BRANCH…"
 git checkout "\$GIT_BRANCH"
 git reset --hard "origin/\$GIT_BRANCH"
-git clean -fd
+# Ne jamais supprimer les fichiers d'environnement (.env, sauvegardes .env.bak-*…).
+git clean -fd -e '.env*' -e 'api/.env*'
 
 [[ -f ./tools/deploy.sh ]] || die "Script ./tools/deploy.sh absent"
 log "Lancement de ./tools/deploy.sh…"
